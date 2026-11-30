@@ -403,7 +403,8 @@ async function handleRequest(req, res) {
   }
 
   // ── Static files ───────────────────────────────────────────────────────────
-  let urlPath = url === '/' ? '/index.html' : url;
+  let urlPath = url === '/' ? '/index.html' : url.split('?')[0];
+  try { urlPath = decodeURIComponent(urlPath); } catch { res.writeHead(400); res.end('Bad Request'); return; }
   const filePath = path.join(__dirname, urlPath);
 
   // Security: prevent path traversal

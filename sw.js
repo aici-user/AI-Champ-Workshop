@@ -3,8 +3,11 @@
  * Caches static assets for faster load; API calls always go to network.
  */
 
-const CACHE_NAME   = 'aichamp-v1';
-const STATIC_CACHE = 'aichamp-static-v1';
+const CACHE_NAME   = 'aichamp-v2';
+const STATIC_CACHE = 'aichamp-static-v2';
+
+// Live data hosts (AI Daily Updates) must never be served from cache
+const NETWORK_ONLY_HOSTS = ['api.rss2json.com', 'hn.algolia.com'];
 
 // Assets to pre-cache on install
 const PRE_CACHE = [
@@ -43,6 +46,15 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
+
+  // Live news feeds: let the browser fetch them directly (no caching)
+  if (NETWORK_ONLY_HOSTS.includes(url.hostname)) return;
+
+  // PDFs (e.g. the Company Profile) are network-first so updated files reach visitors
+  if (url.origin === self.location.origin && url.pathname.endsWith('.pdf')) {
+    event.respondWith(fetch(request).catch(() => caches.match(request)));
+    return;
+  }
 
   // Always use network for API calls — never serve OTP from cache
   if (url.pathname.startsWith('/api/')) {
