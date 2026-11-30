@@ -53,6 +53,7 @@ const MIME = {
   '.ico':  'image/x-icon',
   '.webp': 'image/webp',
   '.mp4':  'video/mp4',
+  '.pdf':  'application/pdf',
   '.woff': 'font/woff',
   '.woff2':'font/woff2',
 };
