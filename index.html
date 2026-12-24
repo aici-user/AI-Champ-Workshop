@@ -1301,6 +1301,18 @@
 .x-lead a:hover, .x-cta .t a:hover{ text-decoration:underline }
 .x-lead a:focus-visible, .x-cta .t a:focus-visible{ outline:2px solid var(--x-blue); outline-offset:2px; border-radius:3px }
 
+/* ── Hero: two upcoming-program cards ── */
+#hero-w26.hw-grid{ max-width:900px; display:grid; grid-template-columns:1.12fr 1fr; gap:.9rem }
+.hw-re{ background:linear-gradient(150deg,#0b2350 0%,#163a85 55%,#2D05E2 100%) }
+.hw-re::before{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(55% 80% at 100% 0%,rgba(253,224,71,.25),transparent 60%),radial-gradient(50% 90% at 0% 100%,rgba(210,14,7,.32),transparent 60%) }
+.hw-sky{ position:absolute; right:0; bottom:0; width:78%; height:auto; pointer-events:none; transition:transform .8s cubic-bezier(.16,1,.3,1) }
+.hw-re:hover .hw-sky{ transform:translateY(-4px) }
+.hw-re .hw-shade{ background:linear-gradient(0deg,rgba(5,12,30,.72) 0%,rgba(5,12,30,.18) 60%,transparent 100%) }
+.hw-flag{ position:absolute; top:.9rem; right:.9rem; z-index:2; padding:.3rem .72rem; border-radius:100px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3);
+  color:#fff; font-family:'Montserrat',sans-serif; font-size:.6rem; font-weight:800; letter-spacing:.04em }
+@media (max-width:760px){ #hero-w26.hw-grid{ grid-template-columns:1fr } }
+
 /* ── Hero early-bird flag ── */
 .hw-eb{ position:absolute; top:.9rem; right:.9rem; z-index:2; padding:.3rem .72rem; border-radius:100px; background:#fde047; color:#3b2f00;
   font-family:'Montserrat',sans-serif; font-size:.6rem; font-weight:800; letter-spacing:.04em; box-shadow:0 8px 18px -8px rgba(0,0,0,.55) }
@@ -1461,7 +1473,8 @@
   var sep  = ' \u00a0\u00a0\u2736\u00a0\u00a0 ';
   var unit = greeting + '! \u00a0\u00a0Welcome to AI Champ \u2014 Empowering you to become AI-enabled for the future!' +
              sep + 'Enrolling now: Agentic AI Workshop with Claude at the Indian Institute of Packaging, Kolkata \u2014 15\u201316 January 2027' +
-             sep + 'Winter 2026 Real Estate AI program successfully completed';
+             sep + 'Winter 2026 Real Estate AI program successfully completed' +
+             sep + 'Coming in January 2027: a new 4-day Real Estate AI Training & Consulting edition for another real-estate company';
   var full = (unit + sep).repeat(6);
   var el = document.getElementById('ticker-content');
   if (el) el.textContent = full;
@@ -1585,6 +1598,10 @@
         <div class="off-drop off-l1" style="position:absolute;top:calc(100% + 6px);left:0;min-width:200px;background:rgba(228,248,243,.98);border:1px solid rgba(11,150,110,.25);border-radius:10px;box-shadow:0 12px 40px rgba(11,150,110,.18),0 4px 12px rgba(0,0,0,.08);padding:6px 0;z-index:9999;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease,visibility .22s;">
           <div class="off-item" style="position:relative;">
             <div class="off-row off-leaf" style="padding:7px 16px;font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:700;color:#0d2520;letter-spacing:.05em;cursor:pointer;white-space:nowrap;" onclick="openModal('m-iip');return false;">🎓 Agentic AI Workshop · IIP, Jan 2027 <span style="color:#D20E07;font-size:.58rem;">● Enrolling</span></div>
+          </div>
+          <div class="off-sep" style="height:1px;background:rgba(11,150,110,.12);margin:3px 10px;"></div>
+          <div class="off-item" style="position:relative;">
+            <div class="off-row off-leaf" style="padding:7px 16px;font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:700;color:#0d2520;letter-spacing:.05em;cursor:pointer;white-space:nowrap;" onclick="navScrollTo('re-2027');return false;">🏢 Real Estate AI · 4-day edition, Jan 2027 <span style="color:#2D05E2;font-size:.58rem;">● Upcoming</span></div>
           </div>
           <div class="off-sep" style="height:1px;background:rgba(11,150,110,.12);margin:3px 10px;"></div>
           <div class="off-item" style="position:relative;">
@@ -1733,7 +1750,7 @@
     <!-- Badge -->
     <div class="sr pill d1" style="display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1.1rem;border-radius:100px;margin-bottom:2rem;">
       <span class="dot-pulse" style="width:8px;height:8px;border-radius:50%;background:#D20E07;display:inline-block;"></span>
-      <span style="font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:700;color:#3d6b5e;letter-spacing:.16em;text-transform:uppercase;">Enrolling now &nbsp;·&nbsp; Agentic AI Workshop · IIP Kolkata · 15–16 Jan 2027</span>
+      <span style="font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:700;color:#3d6b5e;letter-spacing:.16em;text-transform:uppercase;">Coming up in January 2027 &nbsp;·&nbsp; IIP Agentic AI Workshop &amp; Real Estate AI Program</span>
     </div>
 
     <!-- Headline — slightly smaller font -->
@@ -1743,7 +1760,7 @@
     </h1>
 
     <!-- Upcoming: Agentic AI Workshop with Claude at IIP (15–16 Jan 2027) -->
-    <div class="sr d3" id="hero-w26">
+    <div class="sr d3 hw-grid" id="hero-w26">
       <button type="button" class="hw-card" onclick="openModal('m-iip')" aria-label="View details and register for the Agentic AI Workshop with Claude at IIP Kolkata, 15 to 16 January 2027">
         <img class="hw-img" src="assets/ai-hands.jpg" alt="">
         <span class="hw-tint"></span>
@@ -1754,6 +1771,18 @@
           <span class="hw-title">Agentic AI Workshop with Claude at the Indian Institute of Packaging, Kolkata</span>
           <span class="hw-meta">15–16 January 2027 · 2 days · 11 AM–5 PM · with JIS Institute of Advanced Studies &amp; Research</span>
           <span class="hw-cta">View details &amp; register <i>→</i></span>
+        </span>
+      </button>
+      <!-- Upcoming: 4-day Real Estate AI Training & Consulting edition (Jan 2027) -->
+      <button type="button" class="hw-card hw-re" onclick="navScrollTo('re-2027')" aria-label="Learn about the upcoming 4-day Real Estate AI Training and Consulting program in January 2027">
+        <svg class="hw-sky" viewBox="0 0 320 120" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="rgba(255,255,255,.14)"><rect x="10" y="62" width="34" height="58"/><rect x="50" y="34" width="40" height="86"/><rect x="96" y="70" width="28" height="50"/><rect x="130" y="14" width="46" height="106"/><rect x="182" y="48" width="36" height="72"/><rect x="224" y="28" width="42" height="92"/><rect x="272" y="66" width="40" height="54"/></g><g fill="rgba(253,224,71,.55)"><rect x="58" y="44" width="6" height="6"/><rect x="74" y="58" width="6" height="6"/><rect x="140" y="26" width="6" height="6"/><rect x="158" y="44" width="6" height="6"/><rect x="140" y="64" width="6" height="6"/><rect x="232" y="40" width="6" height="6"/><rect x="250" y="58" width="6" height="6"/><rect x="190" y="60" width="6" height="6"/></g></svg>
+        <span class="hw-shade"></span>
+        <span class="hw-flag">4 days · Jan 2027</span>
+        <span class="hw-body">
+          <span class="hw-tag"><span class="x-live"></span>Upcoming · Winter Real Estate AI</span>
+          <span class="hw-title">Real Estate AI Training &amp; Consulting: new 4-day edition</span>
+          <span class="hw-meta">For another real-estate company, following our successful SIDDHA program</span>
+          <span class="hw-cta">Learn more <i>→</i></span>
         </span>
       </button>
     </div>
@@ -1768,6 +1797,8 @@
         <span class="hst-item">🎓 <strong>Agentic AI Workshop</strong> · IIP Kolkata, 15–16 Jan 2027</span>
         <span class="hst-sep">|</span>
         <span class="hst-item">✅ <strong>Real Estate AI Program</strong> · Completed for SIDDHA</span>
+        <span class="hst-sep">|</span>
+        <span class="hst-item">🏢 <strong>Real Estate AI Training &amp; Consulting</strong> · 4-day edition, Jan 2027</span>
         <span class="hst-sep">|</span>
         <span class="hst-item">🧠 <strong>Agentic AI Thinking</strong> · Next-gen mindset</span>
         <span class="hst-sep">|</span>
@@ -1787,6 +1818,8 @@
         <span class="hst-item">🎓 <strong>Agentic AI Workshop</strong> · IIP Kolkata, 15–16 Jan 2027</span>
         <span class="hst-sep">|</span>
         <span class="hst-item">✅ <strong>Real Estate AI Program</strong> · Completed for SIDDHA</span>
+        <span class="hst-sep">|</span>
+        <span class="hst-item">🏢 <strong>Real Estate AI Training &amp; Consulting</strong> · 4-day edition, Jan 2027</span>
         <span class="hst-sep">|</span>
         <span class="hst-item">🧠 <strong>Agentic AI Thinking</strong> · Next-gen mindset</span>
         <span class="hst-sep">|</span>
@@ -1819,7 +1852,7 @@
       <strong>AI CHAMP Private Limited</strong> is a Kolkata-based <strong>EduTech &amp; AI Consulting company</strong> delivering
       <strong>AI literacy, corporate training, consulting and R&amp;D</strong> for <strong>enterprises</strong>, <strong>professionals</strong> and <strong>students</strong>.
       We have just completed our <em>Winter 2026 Real Estate AI Literacy &amp; Consultancy program</em>, and enrolments are open for our
-      <strong>Agentic AI Workshop at the Indian Institute of Packaging, Kolkata, on 15–16 January 2027</strong>.
+      <strong>Agentic AI Workshop at the Indian Institute of Packaging, Kolkata, on 15–16 January 2027</strong>. In January 2027 we also take our real-estate program to another real-estate company in a new <strong>4-day training &amp; consulting edition</strong>.
     </p>
 
 
@@ -2029,6 +2062,7 @@
         <p style="font-size:.73rem;line-height:1.7;color:#3d6b5e;">
           ✅ <strong style="color:#0d2520;">Winter 2026:</strong> Real Estate AI program completed for SIDDHA.<br>
           🎓 <strong style="color:#0d2520;">Next:</strong> Agentic AI Workshop at IIP, 15–16 Jan 2027.<br>
+          🏢 <strong style="color:#0d2520;">Jan 2027:</strong> 4-day Real Estate AI training &amp; consulting edition.<br>
           🏆 <strong style="color:#0d2520;">95.8%</strong> class average across 2025 cohorts.<br>
           🤝 Partner: <strong style="color:#0d2520;">Indian Institute of Packaging</strong>.<br>
           🌏 Now engaging <strong style="color:#0d2520;">overseas partners</strong> for 2027.
@@ -2122,6 +2156,50 @@
         <div class="a">
           <button type="button" class="x-btn ghost" onclick="openModal('m-iip')">Full details</button>
           <a class="x-btn red" href="https://forms.gle/z9wnXWR3756dej6P8" target="_blank" rel="noopener">Register now →</a>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           UPCOMING · JANUARY 2027 — REAL ESTATE AI TRAINING & CONSULTING (4-DAY EDITION)
+      ═══════════════════════════════════════ -->
+      <div id="re-2027" class="sr x-sec-head" style="scroll-margin-top:160px;margin-top:4.5rem;">
+        <span class="x-pill b"><span class="x-live"></span>Winter Real Estate AI Program · Upcoming · January 2027</span>
+        <h2 class="x-h2">Real Estate AI Training &amp; Consulting: <span class="x-grad">a new 4-day edition</span></h2>
+        <p class="x-lead">After successfully delivering our Real Estate AI Literacy &amp; Consultancy program for <strong>SIDDHA</strong>, we are taking it to another real-estate company in <strong>January 2027</strong>, as a focused 4-day training and consulting program.</p>
+        <div class="x-chips">
+          <span>📅 January 2027</span>
+          <span>🗓️ 4 days</span>
+          <span>🏢 In-house, for a real-estate company</span>
+          <span>🤝 Training + consulting</span>
+        </div>
+      </div>
+
+      <div class="w26-grid sr" style="margin-top:0;">
+        <div class="x-card">
+          <div class="x-ico" aria-hidden="true">🏆</div>
+          <h4>Proven with SIDDHA</h4>
+          <p>Our Winter 2026 program helped SIDDHA's teams build production-ready, deployable AI agents across multiple departments.</p>
+        </div>
+        <div class="x-card">
+          <div class="x-ico" aria-hidden="true">⚡</div>
+          <h4>A focused 4-day format</h4>
+          <p>A shorter edition of our real-estate program that fits into a single working week.</p>
+        </div>
+        <div class="x-card">
+          <div class="x-ico" aria-hidden="true">🧭</div>
+          <h4>Training plus consulting</h4>
+          <p>Hands-on AI learning for your teams, with consultants helping leadership turn use cases into an adoption plan.</p>
+        </div>
+      </div>
+
+      <div class="x-cta sr">
+        <div class="t">
+          <b>Want this program for your real-estate company?</b>
+          <span>Talk to us about a 2027 edition for your team. Call <a href="tel:+919007035417">+91 90070 35417</a> or email <a href="mailto:info@aichampindia.com">info@aichampindia.com</a>.</span>
+        </div>
+        <div class="a">
+          <button type="button" class="x-btn ghost" onclick="openModal('m-winter')">Curriculum</button>
+          <button type="button" class="x-btn red" onclick="navScrollTo('contact')">Book an edition →</button>
         </div>
       </div>
 
@@ -2374,7 +2452,8 @@
         <span class="s next">Launching 2027</span>
         <div class="n">03</div>
         <h3>Industry editions of our AI literacy program</h3>
-        <p>Packaging our proven 10-day format for construction, BFSI, manufacturing, healthcare and education.</p>
+        <p>Starting with a new 4-day real-estate edition in January 2027, then construction, BFSI, manufacturing, healthcare and education.</p>
+        <button type="button" class="fx-go" onclick="navScrollTo('re-2027')">See the January edition →</button>
       </div>
       <div class="fx sr d4">
         <span class="s live"><span class="x-live"></span>Open</span>
@@ -4322,6 +4401,16 @@
 
       <div class="faq-item" data-cat="winter">
         <div class="faq-q" onclick="faqToggle(this)">
+          <span>Is the Real Estate AI program running again?</span>
+          <span class="faq-chevron"><svg width="10" height="10" fill="none" stroke="#D20E07" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="faq-a">
+          Yes. After successfully delivering the program for SIDDHA, our next edition is a <strong>4-day training and consulting program for another real-estate company in January 2027</strong>. Want an edition for your company? Email <a href="mailto:info@aichampindia.com">info@aichampindia.com</a> or call <strong>9007035417</strong>.
+        </div>
+      </div>
+
+      <div class="faq-item" data-cat="winter">
+        <div class="faq-q" onclick="faqToggle(this)">
           <span>Who is the program designed for?</span>
           <span class="faq-chevron"><svg width="10" height="10" fill="none" stroke="#D20E07" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
@@ -5582,7 +5671,8 @@
            '📚 Generative AI · Agentic AI · AI-powered workflows · intelligent AI agents · automation with Claude · IIP special session on AI in Packaging &amp; Future Architecture<br><br>' +
            '💰 Professionals <strong>₹4,720</strong> · Academics &amp; students <strong>₹2,360</strong> (incl. GST). Includes a training kit, lunch on both days and a certificate from IIP &amp; AI CHAMP.' +
            (Date.now() <= Date.parse('2026-12-31T23:59:59+05:30') ? '<br>🎉 <strong>20% early-bird discount until 31 December!</strong>' : '') + '<br><br>' +
-           '👉 <a href="https://forms.gle/z9wnXWR3756dej6P8" target="_blank" rel="noopener" style="color:#D20E07;font-weight:700;">Register now</a> or call <strong>9007035417</strong>.'
+           '👉 <a href="https://forms.gle/z9wnXWR3756dej6P8" target="_blank" rel="noopener" style="color:#D20E07;font-weight:700;">Register now</a> or call <strong>9007035417</strong>.<br><br>' +
+           '🏢 Also in January 2027: a new <strong>4-day Real Estate AI Training &amp; Consulting edition</strong> for another real-estate company.'
     },
 
     /* ── About AI Champ ── */
@@ -5625,6 +5715,7 @@
            'A <strong>10-day interactive workshop and training-cum-consulting program</strong> delivered for <strong>SIDDHA</strong>. We built multiple AI agents across departments, and SIDDHA\'s employees created production-ready, deployable AI agents.<br><br>' +
            '📚 <strong>Covers:</strong> AI foundations · prompting &amp; verification · AI for everyday work · data, RAG &amp; MCP · AI agents · enterprise AI operations · governance &amp; responsible AI · use-case design · <strong>building your first AI agent</strong>.<br><br>' +
            '🏢 Industry editions are available for construction, BFSI, manufacturing, packaging, healthcare and education.<br>' +
+           '🗓️ <strong>Next:</strong> a new 4-day training &amp; consulting edition for another real-estate company in January 2027.<br><br>' +
            'See <strong>Success Stories</strong> for photos, or open <strong>Our Offerings → Winter 2026 · Real Estate AI</strong> for the overview!'
     },
 
@@ -5761,6 +5852,7 @@
       keys: ['date','when','schedule','timing','time','start','duration','how long','days'],
       ans: '📅 <strong>Schedules</strong><br>' +
            '🎓 Agentic AI Workshop at IIP Kolkata: <strong>15–16 January 2027</strong>, 11 AM–5 PM.<br>' +
+           '🏢 Real Estate AI Training &amp; Consulting: new 4-day edition, January 2027.<br>' +
            '✅ Winter 2026 Real Estate AI program: completed.<br>' +
            '🏢 Corporate programs: scheduled with each organisation.<br>' +
            '💼 AI for Professionals &amp; student camps: dates are announced per cohort. Ask us about the next one!<br><br>' +
@@ -6118,6 +6210,7 @@ document.addEventListener('keydown', function(e) {
 
   <div class="mn-section-label">Our Offerings</div>
   <a class="mn-sub" onclick="mobileNavClose();openModal('m-iip')">🎓 Agentic AI Workshop · IIP, Jan 2027 (Enrolling)</a>
+  <a class="mn-sub" onclick="mobileNavClose();navScrollTo('re-2027')">🏢 Real Estate AI · 4-day edition, Jan 2027 (Upcoming)</a>
   <a class="mn-sub" onclick="mobileNavClose();openModal('m-winter')">❄️ Winter 2026 · Real Estate AI (Completed)</a>
   <a class="mn-sub" onclick="mobileNavClose();navScrollTo('programs')">🏢 Industry AI Literacy Programs</a>
   <a class="mn-sub" onclick="mobileNavClose();openAIProfessionalsCurriculum()">💼 AI for Professionals</a>
