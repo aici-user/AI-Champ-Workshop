@@ -533,11 +533,18 @@
     opacity: 0;
     pointer-events: none;
   }
+  /* Right-to-left news-style scroll; duration is set by JS for a steady reading speed */
+  @keyframes ticker-rtl {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
   .ticker-track {
     display: flex;
     white-space: nowrap;
-    animation: ticker-ltr 55s linear infinite;
+    animation: ticker-rtl 90s linear infinite;
+    will-change: transform;
   }
+  #welcome-ticker:hover .ticker-track { animation-play-state: paused; }
   .ticker-text {
     font-family: 'Montserrat', sans-serif;
     font-size: .88rem;
@@ -1475,9 +1482,23 @@
              sep + 'Enrolling now: Agentic AI Workshop with Claude at the Indian Institute of Packaging, Kolkata \u2014 15\u201316 January 2027' +
              sep + 'Winter 2026 Real Estate AI program successfully completed' +
              sep + 'Coming in January 2027: a new 4-day Real Estate AI Training & Consulting edition for another real-estate company';
-  var full = (unit + sep).repeat(6);
+  /* Two identical copies so the right-to-left loop is seamless (track moves exactly one copy) */
+  var full = ('\u00a0\u00a0' + unit + sep).repeat(2);
   var el = document.getElementById('ticker-content');
-  if (el) el.textContent = full;
+  if (!el) return;
+  el.textContent = full;
+  el.style.paddingLeft = '0'; el.style.paddingRight = '0';
+  var track = el.parentNode;
+  /* Constant reading speed in pixels per second, whatever the text length */
+  function setTickerSpeed(){
+    var vw = window.innerWidth;
+    var pxPerSec = vw <= 480 ? 40 : vw <= 768 ? 45 : 60;
+    var dist = track.scrollWidth / 2;
+    if (dist > 0) track.style.setProperty('animation-duration', (dist / pxPerSec).toFixed(1) + 's', 'important');
+  }
+  setTickerSpeed();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setTickerSpeed);
+  var tt; window.addEventListener('resize', function(){ clearTimeout(tt); tt = setTimeout(setTickerSpeed, 200); });
 })();
 </script>
 
