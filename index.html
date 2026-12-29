@@ -1365,6 +1365,13 @@
 #m-iip .wm-close svg{ stroke:#fff !important }
 #m-iip .x-card p{ margin:0 }
 
+/* single poster beside the details */
+.iip-feature{ display:grid; grid-template-columns:minmax(0,280px) 1fr; gap:1.3rem; align-items:start }
+.iip-feature .iip-posters{ grid-template-columns:1fr; margin:0 }
+.iip-feature .iip-info{ grid-template-columns:1fr }
+#m-iip .iip-posters{ grid-template-columns:minmax(0,300px); justify-content:center }
+@media (max-width:600px){ .iip-feature{ grid-template-columns:1fr } .iip-feature .iip-posters{ max-width:320px; margin:0 auto } }
+
 /* ── Focus card link ── */
 .fx-go{ display:inline-flex; margin-top:.7rem; background:none; border:0; padding:0; cursor:pointer; font-family:'Montserrat',sans-serif; font-size:.66rem; font-weight:800;
   color:var(--x-red); transition:transform .35s var(--x-spring) }
@@ -1733,7 +1740,7 @@
 
     <!-- CTA -->
     <div class="cta-wrap" style="flex-shrink:0;">
-      <button onclick="openLoginModal()" id="login-btn"
+      <button onclick="navScrollTo('contact')" id="login-btn" aria-label="Contact AI CHAMP"
         style="position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.35rem;
                padding:.42rem .95rem;background:#D20E07;color:#fff;border:none;border-radius:2px;
                cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:700;
@@ -1748,9 +1755,9 @@
         <span style="position:absolute;inset:-1px;border-radius:3px;border:1.5px solid rgba(210,14,7,.5);
                      animation:hero-ring-out 2.2s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none;"></span>
         <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-          <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 6l-10 7L2 6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        Login / Register
+        Contact Us
       </button>
     </div>
   </div>
@@ -2122,9 +2129,6 @@
           <button type="button" onclick="openImgLightbox('assets/iip-2027-agentic-ai-workshop.jpg','Generative AI &amp; Agentic AI Training · AI CHAMP × IIP · 15–16 January 2027')" aria-label="Enlarge the IIP training programme poster">
             <img src="assets/iip-2027-agentic-ai-workshop.jpg" alt="Poster: Generative AI and Agentic AI Training by AI CHAMP at the Indian Institute of Packaging, Kolkata, 15 to 16 January 2027" loading="lazy">
           </button>
-          <button type="button" onclick="openImgLightbox('assets/iip-2027-workshop-with-claude.jpg','Agentic AI Workshop with Claude · fees and details · IIP Kolkata Centre')" aria-label="Enlarge the Agentic AI Workshop with Claude poster">
-            <img src="assets/iip-2027-workshop-with-claude.jpg" alt="Poster: Agentic AI Workshop with Claude, registration fees and what you will gain" loading="lazy">
-          </button>
         </div>
         <div class="iip-info">
           <div class="full">
@@ -2171,7 +2175,7 @@
 
       <div class="x-cta sr">
         <div class="t">
-          <b>Hurry, register today!</b>
+          <b>Register for the workshop</b>
           <span>Register online, or call <a href="tel:+919007035417">+91 90070 35417</a> or email <a href="mailto:aichampindia@gmail.com">aichampindia@gmail.com</a> for group and institutional bookings.</span>
         </div>
         <div class="a">
@@ -3194,19 +3198,16 @@
         </div>
       </div>
 
-      <h3>Programme posters</h3>
+      <h3>Programme poster</h3>
       <div class="iip-posters">
         <button type="button" onclick="openImgLightbox('assets/iip-2027-agentic-ai-workshop.jpg','Generative AI &amp; Agentic AI Training · AI CHAMP × IIP · 15–16 January 2027')" aria-label="Enlarge the IIP training programme poster">
           <img src="assets/iip-2027-agentic-ai-workshop.jpg" alt="Poster: Generative AI and Agentic AI Training by AI CHAMP at the Indian Institute of Packaging, Kolkata, 15 to 16 January 2027" loading="lazy">
-        </button>
-        <button type="button" onclick="openImgLightbox('assets/iip-2027-workshop-with-claude.jpg','Agentic AI Workshop with Claude · fees and details · IIP Kolkata Centre')" aria-label="Enlarge the Agentic AI Workshop with Claude poster">
-          <img src="assets/iip-2027-workshop-with-claude.jpg" alt="Poster: Agentic AI Workshop with Claude, registration fees and what you will gain" loading="lazy">
         </button>
       </div>
 
       <div class="x-cta" style="margin-top:0;">
         <div class="t">
-          <b>Hurry, register today!</b>
+          <b>Register for the workshop</b>
           <span>Call <a href="tel:+919007035417">+91 90070 35417</a> or email <a href="mailto:aichampindia@gmail.com">aichampindia@gmail.com</a> for group and institutional bookings.</span>
         </div>
         <div class="a">
@@ -3543,10 +3544,8 @@
           <span style="margin-left:auto;font-family:'Montserrat',sans-serif;font-size:.55rem;font-weight:800;color:#f97316;letter-spacing:.1em;text-transform:uppercase;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);padding:.2rem .55rem;border-radius:100px;">Soon</span>
         </button>
 
-        <a href="https://play.google.com/store/apps/details?id=com.aichamp.app" target="_blank" rel="noopener"
-          style="display:flex;align-items:center;gap:1rem;padding:.85rem 1.25rem;background:linear-gradient(135deg,rgba(0,0,0,.92),rgba(20,40,30,.97));border:1.5px solid rgba(74,222,128,.35);border-radius:14px;cursor:pointer;position:relative;overflow:hidden;width:100%;text-align:left;text-decoration:none;transition:border-color .25s ease,box-shadow .25s ease,transform .2s ease;"
-          onmouseover="this.style.borderColor='rgba(74,222,128,.7)';this.style.boxShadow='0 8px 32px rgba(74,222,128,.25)';this.style.transform='translateY(-2px)'"
-          onmouseout="this.style.borderColor='rgba(74,222,128,.35)';this.style.boxShadow='none';this.style.transform=''">
+        <div aria-disabled="true"
+          style="display:flex;align-items:center;gap:1rem;padding:.85rem 1.25rem;background:linear-gradient(135deg,rgba(0,0,0,.92),rgba(20,40,30,.97));border:1.5px solid rgba(74,222,128,.35);border-radius:14px;cursor:pointer;position:relative;overflow:hidden;width:100%;text-align:left;text-decoration:none;transition:border-color .25s ease,box-shadow .25s ease,transform .2s ease;">
           <!-- shimmer -->
           <span style="position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:eb-shimmer 2.8s linear infinite;pointer-events:none;"></span>
           <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#3DDC84" d="M3.18 23.76c.32.18.68.19 1.02.04l12.4-7.16-2.64-2.63-10.78 9.75z"/><path fill="#EA4335" d="M20.82 10.44l-2.67-1.54-2.98 2.98 2.98 2.98 2.7-1.56c.77-.45.77-1.41-.03-1.86z"/><path fill="#FBBC04" d="M1.47.76A1.47 1.47 0 000 2.22v19.47c0 .6.4 1.14 1 1.38L13.4 11.88 1.47.76z"/><path fill="#4285F4" d="M4.2.2L16.6 7.36l-2.64 2.63L1.18.24C1.52.08 1.88.08 2.2.24L4.2.2z"/></svg>
@@ -3555,14 +3554,14 @@
             <div style="font-family:'Montserrat',sans-serif;font-size:.88rem;font-weight:800;color:#fff;">Google Play</div>
           </div>
           <span style="margin-left:auto;font-family:'Montserrat',sans-serif;font-size:.55rem;font-weight:800;color:#4ADE80;letter-spacing:.1em;text-transform:uppercase;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);padding:.2rem .55rem;border-radius:100px;">Live ↗</span>
-        </a>
+        </div>
       </div>
 
       <!-- Notify me strip -->
       <div style="background:linear-gradient(135deg,rgba(45,5,226,.1),rgba(210,14,7,.07));border:1px solid rgba(45,5,226,.2);border-radius:12px;padding:.9rem 1.1rem;text-align:center;">
         <div style="font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:800;color:#0d2520;margin-bottom:.3rem;">🔔 Be First to Know!</div>
-        <div style="font-family:'Open Sans',sans-serif;font-size:.68rem;color:#3d6b5e;margin-bottom:.75rem;">Register your interest and we'll notify you the moment the app launches.</div>
-        <button onclick="closeAllModals();openLoginModal();" style="background:linear-gradient(135deg,#2D05E2,#4a25f5);color:#fff;border:none;border-radius:9px;padding:.55rem 1.4rem;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.06em;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 4px 16px rgba(45,5,226,.35);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-family:'Open Sans',sans-serif;font-size:.68rem;color:#3d6b5e;margin-bottom:.75rem;">Email us and we'll let you know when the app launches.</div>
+        <button onclick="location.href='mailto:info@aichampindia.com?subject=Notify%20me%20when%20the%20AI%20CHAMP%20app%20launches'" style="background:linear-gradient(135deg,#2D05E2,#4a25f5);color:#fff;border:none;border-radius:9px;padding:.55rem 1.4rem;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.06em;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 4px 16px rgba(45,5,226,.35);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
           Notify Me →
         </button>
       </div>
@@ -4048,214 +4047,6 @@
 
   </div>
 
-  <!-- ══════════════════════════════════════════
-       LOGIN / REGISTER MODAL
-  ══════════════════════════════════════════ -->
-  <div id="m-login" class="modal modal-box" style="position:relative;max-width:420px;width:100%;max-height:94vh;overflow-y:auto;overflow-x:hidden;border-radius:24px;border:1px solid rgba(210,14,7,.25);background:#f0fdf9;display:none;box-shadow:0 32px 80px rgba(0,0,0,.65),0 0 0 1px rgba(210,14,7,.1);">
-
-    <!-- animated top bar -->
-    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D20E07,#2D05E2,#056b45,#D20E07);background-size:300% 100%;animation:eb-border-spin 2.8s linear infinite;border-radius:24px 24px 0 0;z-index:5;"></div>
-
-    <!-- orb glows -->
-    <div style="position:absolute;top:-40px;right:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(210,14,7,.18),transparent 70%);filter:blur(40px);pointer-events:none;z-index:0;"></div>
-    <div style="position:absolute;bottom:-30px;left:-20px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(45,5,226,.15),transparent 70%);filter:blur(36px);pointer-events:none;z-index:0;"></div>
-
-    <!-- close -->
-    <button onclick="closeAllModals()" aria-label="Close" style="position:absolute;top:1rem;right:1rem;z-index:20;width:34px;height:34px;border-radius:50%;background:rgba(13,26,22,.08);border:1px solid rgba(13,26,22,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;" onmouseover="this.style.background='#D20E07';this.style.transform='scale(1.1)'" onmouseleave="this.style.background='rgba(13,26,22,.08)';this.style.transform='scale(1)'">
-      <svg width="13" height="13" fill="none" stroke="#0d1a16" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
-    </button>
-
-    <!-- content wrapper -->
-    <div style="padding:2rem 2rem 2.25rem;position:relative;z-index:1;">
-
-      <!-- Logo + title -->
-      <div style="text-align:center;margin-bottom:1.5rem;">
-        <img src="Brand_Workshop/Brand Logo.jpg" alt="AI Champ" style="height:40px;width:auto;border-radius:4px;margin-bottom:.85rem;">
-        <h3 id="lr-title" style="font-family:'Montserrat',sans-serif;font-size:1.35rem;font-weight:900;color:#0d2520;letter-spacing:-.025em;line-height:1.15;margin-bottom:.35rem;">Welcome Back 👋</h3>
-        <p id="lr-subtitle" style="font-family:'Open Sans',sans-serif;font-size:.75rem;color:#3d6b5e;line-height:1.55;">Sign in or create your AI Champ account</p>
-      </div>
-
-      <!-- ── TAB SWITCHER ── -->
-      <div id="lr-tabs" style="display:flex;gap:0;background:rgba(11,150,110,.08);border:1px solid rgba(11,150,110,.18);border-radius:10px;padding:3px;margin-bottom:1.5rem;">
-        <button id="tab-phone" onclick="lrSwitchTab('phone')"
-          style="flex:1;padding:.45rem .5rem;border:none;border-radius:8px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.05em;transition:background .25s ease,color .25s ease,box-shadow .25s ease;background:linear-gradient(135deg,#D20E07,#a80b05);color:#fff;box-shadow:0 3px 10px rgba(210,14,7,.3);">
-          📱 Phone
-        </button>
-        <button id="tab-email" onclick="lrSwitchTab('email')"
-          style="flex:1;padding:.45rem .5rem;border:none;border-radius:8px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.05em;transition:background .25s ease,color .25s ease,box-shadow .25s ease;background:transparent;color:#3d6b5e;box-shadow:none;">
-          ✉️ Email
-        </button>
-      </div>
-
-      <!-- ════ STEP 1: PHONE INPUT ════ -->
-      <div id="lr-step-phone">
-        <label style="font-family:'Montserrat',sans-serif;font-size:.62rem;font-weight:800;color:#3d6b5e;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.45rem;">Mobile Number</label>
-        <div style="display:flex;gap:.5rem;margin-bottom:.5rem;">
-          <div style="display:flex;align-items:center;gap:.35rem;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;padding:.55rem .75rem;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:700;color:#0d2520;flex-shrink:0;">
-            🇮🇳 +91
-          </div>
-          <input id="lr-phone" type="tel" maxlength="10" placeholder="10-digit mobile number"
-            style="flex:1;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;padding:.55rem .85rem;font-family:'Open Sans',sans-serif;font-size:.82rem;color:#0d2520;outline:none;transition:border-color .2s ease,box-shadow .2s ease;"
-            oninput="this.value=this.value.replace(/\D/g,'').slice(0,10);lrValidatePhone()"
-            onfocus="this.style.borderColor='#D20E07';this.style.boxShadow='0 0 0 3px rgba(210,14,7,.12)'"
-            onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'">
-        </div>
-        <div id="lr-phone-err" style="font-family:'Open Sans',sans-serif;font-size:.65rem;color:#D20E07;min-height:1rem;margin-bottom:.65rem;display:none;">Please enter a valid 10-digit mobile number.</div>
-        <button id="lr-send-otp-btn" onclick="lrSendOTP()"
-          style="width:100%;padding:.8rem;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#D20E07,#a80b05);color:#fff;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.05em;box-shadow:0 6px 20px rgba(210,14,7,.35);transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease;position:relative;overflow:hidden;"
-          onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 28px rgba(210,14,7,.45)'"
-          onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(210,14,7,.35)'">
-          <span style="position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:eb-shimmer 2.4s linear infinite;pointer-events:none;"></span>
-          Send OTP →
-        </button>
-      </div>
-
-      <!-- ════ STEP 2: OTP INPUT ════ -->
-      <div id="lr-step-otp" style="display:none;">
-        <div style="text-align:center;margin-bottom:1.1rem;">
-          <div style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(210,14,7,.15),rgba(45,5,226,.1));border:1.5px solid rgba(210,14,7,.25);margin-bottom:.6rem;">
-            <svg width="22" height="22" fill="none" stroke="#D20E07" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div id="lr-otp-sent-msg" style="font-family:'Open Sans',sans-serif;font-size:.75rem;color:#0d2520;line-height:1.55;"></div>
-        </div>
-
-        <!-- 6-box OTP input -->
-        <div style="display:flex;gap:.45rem;justify-content:center;margin-bottom:.85rem;" id="lr-otp-boxes">
-          <input class="lr-otp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrOtpInput(this,0)" onfocus="this.style.borderColor='#D20E07';this.style.boxShadow='0 0 0 3px rgba(210,14,7,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrOtpKey(event,this,0)">
-          <input class="lr-otp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrOtpInput(this,1)" onfocus="this.style.borderColor='#D20E07';this.style.boxShadow='0 0 0 3px rgba(210,14,7,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrOtpKey(event,this,1)">
-          <input class="lr-otp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrOtpInput(this,2)" onfocus="this.style.borderColor='#D20E07';this.style.boxShadow='0 0 0 3px rgba(210,14,7,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrOtpKey(event,this,2)">
-          <input class="lr-otp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrOtpInput(this,3)" onfocus="this.style.borderColor='#D20E07';this.style.boxShadow='0 0 0 3px rgba(210,14,7,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrOtpKey(event,this,3)">
-          <input class="lr-otp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrOtpInput(this,4)" onfocus="this.style.borderColor='#D20E07';this.style.boxShadow='0 0 0 3px rgba(210,14,7,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrOtpKey(event,this,4)">
-          <input class="lr-otp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrOtpInput(this,5)" onfocus="this.style.borderColor='#D20E07';this.style.boxShadow='0 0 0 3px rgba(210,14,7,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrOtpKey(event,this,5)">
-        </div>
-
-        <div id="lr-otp-err" style="font-family:'Open Sans',sans-serif;font-size:.65rem;color:#D20E07;text-align:center;min-height:1rem;margin-bottom:.65rem;display:none;"></div>
-
-        <!-- Verify button -->
-        <button id="lr-verify-btn" onclick="lrVerifyOTP()"
-          style="width:100%;padding:.8rem;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#D20E07,#a80b05);color:#fff;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.05em;box-shadow:0 6px 20px rgba(210,14,7,.35);transition:transform .2s ease,box-shadow .2s ease;position:relative;overflow:hidden;margin-bottom:.75rem;"
-          onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-          <span style="position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:eb-shimmer 2.4s linear infinite;pointer-events:none;"></span>
-          Verify &amp; Sign In ✓
-        </button>
-
-        <!-- Resend row -->
-        <div style="text-align:center;">
-          <span id="lr-resend-timer" style="font-family:'Open Sans',sans-serif;font-size:.68rem;color:#3d6b5e;"></span>
-          <button id="lr-resend-btn" onclick="lrResendOTP()" style="display:none;background:none;border:none;font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:800;color:#D20E07;cursor:pointer;text-decoration:underline;">Resend OTP</button>
-          <span style="font-family:'Open Sans',sans-serif;font-size:.65rem;color:rgba(61,107,94,.6);"> · </span>
-          <button onclick="lrBackToInput()" style="background:none;border:none;font-family:'Open Sans',sans-serif;font-size:.68rem;color:#3d6b5e;cursor:pointer;text-decoration:underline;">Change number</button>
-        </div>
-      </div>
-
-      <!-- ════ STEP 1: EMAIL INPUT ════ -->
-      <div id="lr-step-email" style="display:none;">
-        <label style="font-family:'Montserrat',sans-serif;font-size:.62rem;font-weight:800;color:#3d6b5e;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.45rem;">Email Address</label>
-        <input id="lr-email" type="email" placeholder="you@example.com"
-          style="width:100%;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;padding:.6rem .9rem;font-family:'Open Sans',sans-serif;font-size:.82rem;color:#0d2520;outline:none;transition:border-color .2s,box-shadow .2s;margin-bottom:.5rem;"
-          oninput="lrValidateEmail()"
-          onfocus="this.style.borderColor='#2D05E2';this.style.boxShadow='0 0 0 3px rgba(45,5,226,.12)'"
-          onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'"
-          onkeydown="if(event.key==='Enter')lrSendEmailOTP()">
-        <div id="lr-email-err" style="font-family:'Open Sans',sans-serif;font-size:.65rem;color:#D20E07;min-height:1rem;margin-bottom:.65rem;display:none;">Please enter a valid email address.</div>
-        <button id="lr-send-email-otp-btn" onclick="lrSendEmailOTP()"
-          style="width:100%;padding:.8rem;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#2D05E2,#4a25f5);color:#fff;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.05em;box-shadow:0 6px 20px rgba(45,5,226,.35);transition:transform .2s ease,box-shadow .2s ease;position:relative;overflow:hidden;"
-          onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-          <span style="position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:eb-shimmer 2.4s linear infinite;pointer-events:none;"></span>
-          Send OTP to Email →
-        </button>
-      </div>
-
-      <!-- ════ STEP 2: EMAIL OTP ════ -->
-      <div id="lr-step-email-otp" style="display:none;">
-        <div style="text-align:center;margin-bottom:1.1rem;">
-          <div style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(45,5,226,.15),rgba(11,150,110,.1));border:1.5px solid rgba(45,5,226,.25);margin-bottom:.6rem;">
-            <svg width="22" height="22" fill="none" stroke="#2D05E2" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div id="lr-email-otp-msg" style="font-family:'Open Sans',sans-serif;font-size:.75rem;color:#0d2520;line-height:1.55;"></div>
-        </div>
-
-        <!-- 6-box email OTP -->
-        <div style="display:flex;gap:.45rem;justify-content:center;margin-bottom:.85rem;" id="lr-email-otp-boxes">
-          <input class="lr-eotp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrEOtpInput(this,0)" onfocus="this.style.borderColor='#2D05E2';this.style.boxShadow='0 0 0 3px rgba(45,5,226,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrEOtpKey(event,this,0)">
-          <input class="lr-eotp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrEOtpInput(this,1)" onfocus="this.style.borderColor='#2D05E2';this.style.boxShadow='0 0 0 3px rgba(45,5,226,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrEOtpKey(event,this,1)">
-          <input class="lr-eotp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrEOtpInput(this,2)" onfocus="this.style.borderColor='#2D05E2';this.style.boxShadow='0 0 0 3px rgba(45,5,226,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrEOtpKey(event,this,2)">
-          <input class="lr-eotp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrEOtpInput(this,3)" onfocus="this.style.borderColor='#2D05E2';this.style.boxShadow='0 0 0 3px rgba(45,5,226,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrEOtpKey(event,this,3)">
-          <input class="lr-eotp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrEOtpInput(this,4)" onfocus="this.style.borderColor='#2D05E2';this.style.boxShadow='0 0 0 3px rgba(45,5,226,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrEOtpKey(event,this,4)">
-          <input class="lr-eotp-box" maxlength="1" type="text" inputmode="numeric"
-            style="width:44px;height:52px;text-align:center;font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:#0d2520;background:#fff;border:1.5px solid rgba(11,150,110,.3);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s;"
-            oninput="lrEOtpInput(this,5)" onfocus="this.style.borderColor='#2D05E2';this.style.boxShadow='0 0 0 3px rgba(45,5,226,.15)'" onblur="this.style.borderColor='rgba(11,150,110,.3)';this.style.boxShadow='none'" onkeydown="lrEOtpKey(event,this,5)">
-        </div>
-
-        <div id="lr-eotp-err" style="font-family:'Open Sans',sans-serif;font-size:.65rem;color:#D20E07;text-align:center;min-height:1rem;margin-bottom:.65rem;display:none;"></div>
-
-        <button id="lr-email-verify-btn" onclick="lrVerifyEmailOTP()"
-          style="width:100%;padding:.8rem;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#2D05E2,#4a25f5);color:#fff;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:.05em;box-shadow:0 6px 20px rgba(45,5,226,.35);transition:transform .2s ease;position:relative;overflow:hidden;margin-bottom:.75rem;"
-          onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-          <span style="position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:eb-shimmer 2.4s linear infinite;pointer-events:none;"></span>
-          Verify &amp; Sign In ✓
-        </button>
-
-        <div style="text-align:center;">
-          <span id="lr-eresend-timer" style="font-family:'Open Sans',sans-serif;font-size:.68rem;color:#3d6b5e;"></span>
-          <button id="lr-eresend-btn" onclick="lrResendEmailOTP()" style="display:none;background:none;border:none;font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:800;color:#2D05E2;cursor:pointer;text-decoration:underline;">Resend OTP</button>
-          <span style="font-family:'Open Sans',sans-serif;font-size:.65rem;color:rgba(61,107,94,.6);"> · </span>
-          <button onclick="lrBackToEmailInput()" style="background:none;border:none;font-family:'Open Sans',sans-serif;font-size:.68rem;color:#3d6b5e;cursor:pointer;text-decoration:underline;">Change email</button>
-        </div>
-      </div>
-
-      <!-- ════ SUCCESS STATE ════ -->
-      <div id="lr-step-success" style="display:none;text-align:center;padding:.5rem 0;">
-        <div style="font-size:3rem;margin-bottom:.65rem;animation:vpin-star-blink 1s ease-in-out 3;">✅</div>
-        <h4 id="lr-success-msg" style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:900;color:#0d2520;margin-bottom:.4rem;"></h4>
-        <p id="lr-success-sub" style="font-family:'Open Sans',sans-serif;font-size:.75rem;color:#3d6b5e;line-height:1.6;margin-bottom:1.25rem;"></p>
-        <button onclick="closeAllModals()" style="background:linear-gradient(135deg,#D20E07,#a80b05);color:#fff;border:none;border-radius:10px;padding:.65rem 1.75rem;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(210,14,7,.35);transition:transform .2s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-          Continue to AI Champ →
-        </button>
-      </div>
-
-      <!-- Trust row -->
-      <div id="lr-trust" style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.25rem;flex-wrap:wrap;">
-        <span style="display:flex;align-items:center;gap:.3rem;font-family:'Open Sans',sans-serif;font-size:.6rem;color:rgba(61,107,94,.55);">
-          <svg width="10" height="10" fill="none" stroke="#056b45" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Secure &amp; Encrypted
-        </span>
-        <span style="display:flex;align-items:center;gap:.3rem;font-family:'Open Sans',sans-serif;font-size:.6rem;color:rgba(61,107,94,.55);">
-          <svg width="10" height="10" fill="none" stroke="#056b45" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          No password needed
-        </span>
-        <span style="display:flex;align-items:center;gap:.3rem;font-family:'Open Sans',sans-serif;font-size:.6rem;color:rgba(61,107,94,.55);">
-          <svg width="10" height="10" fill="none" stroke="#056b45" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Instant access
-        </span>
-      </div>
-
-    </div>
-  </div>
-
-
   <!-- ═══════════════════════════════════════════════════
        FAQ MODAL  #m-faq
   ═══════════════════════════════════════════════════ -->
@@ -4618,379 +4409,8 @@
 </div><!-- /modal-backdrop -->
 
 <script>
-/* ══════════════════════════════════════════════
-   LOGIN / REGISTER ENGINE
-══════════════════════════════════════════════ */
-(function(){
-  var _mode    = 'phone'; // 'phone' | 'email'
-  var _otp     = '';
-  var _resendT = null;
-  var _resendSec = 30;
-
-  /* ── open modal ── */
-  window.openLoginModal = function() {
-    lrReset();
-    openModal('m-login');
-  };
-
-  /* ── tab switch ── */
-  window.lrSwitchTab = function(tab) {
-    _mode = tab;
-    var tP = document.getElementById('tab-phone');
-    var tE = document.getElementById('tab-email');
-    var sP  = document.getElementById('lr-step-phone');
-    var sE  = document.getElementById('lr-step-email');
-    var sO  = document.getElementById('lr-step-otp');
-    var sEO = document.getElementById('lr-step-email-otp');
-    var sS  = document.getElementById('lr-step-success');
-
-    // reset all steps
-    [sP,sE,sO,sEO,sS].forEach(function(el){ if(el) el.style.display='none'; });
-
-    if (tab === 'phone') {
-      tP.style.background = 'linear-gradient(135deg,#D20E07,#a80b05)';
-      tP.style.color = '#fff'; tP.style.boxShadow = '0 3px 10px rgba(210,14,7,.3)';
-      tE.style.background = 'transparent'; tE.style.color = '#3d6b5e'; tE.style.boxShadow = 'none';
-      sP.style.display = 'block';
-    } else {
-      tE.style.background = 'linear-gradient(135deg,#2D05E2,#4a25f5)';
-      tE.style.color = '#fff'; tE.style.boxShadow = '0 3px 10px rgba(45,5,226,.3)';
-      tP.style.background = 'transparent'; tP.style.color = '#3d6b5e'; tP.style.boxShadow = 'none';
-      sE.style.display = 'block';
-    }
-  };
-
-  /* ══════════════════════════════════════════════════════════════════
-     REAL OTP — calls backend /api/send-otp and /api/verify-otp
-     OTP is generated & stored server-side; never shown on the page.
-  ══════════════════════════════════════════════════════════════════ */
-
-  /* ── shared: set button loading state ── */
-  function setBtnLoading(btnId, loading, label) {
-    var btn = document.getElementById(btnId);
-    if (!btn) return;
-    btn.disabled = loading;
-    btn.style.opacity = loading ? '0.7' : '1';
-    btn.style.cursor  = loading ? 'wait' : 'pointer';
-    if (label) btn.querySelector('span:last-child') ? (btn.querySelector('span:last-child').textContent = label) : (btn.textContent = label);
-  }
-
-  /* ── shared: call backend API ── */
-  function apiCall(endpoint, payload) {
-    return fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'same-origin',
-      body: JSON.stringify(payload),
-    }).then(function(r) { return r.json().then(function(d){ d._status = r.status; return d; }); });
-  }
-
-  /* ── phone validation ── */
-  window.lrValidatePhone = function() {
-    var v = (document.getElementById('lr-phone')||{}).value||'';
-    var err = document.getElementById('lr-phone-err');
-    if (err) err.style.display = v.length > 0 && v.length < 10 ? 'block' : 'none';
-  };
-
-  /* ── send OTP (phone) — calls real backend ── */
-  window.lrSendOTP = function() {
-    var ph = ((document.getElementById('lr-phone')||{}).value||'').replace(/\D/g,'');
-    var err = document.getElementById('lr-phone-err');
-    if (ph.length !== 10) { if (err) { err.textContent = 'Please enter a valid 10-digit mobile number.'; err.style.display = 'block'; } return; }
-    if (err) err.style.display = 'none';
-
-    var btn = document.getElementById('lr-send-otp-btn');
-    if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; btn.textContent = 'Sending OTP…'; }
-
-    apiCall('/api/send-otp', { type: 'phone', value: ph })
-      .then(function(data) {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Send OTP →'; }
-        if (data.error) {
-          if (err) { err.textContent = data.error; err.style.display = 'block'; }
-          return;
-        }
-        document.getElementById('lr-step-phone').style.display = 'none';
-        var msg = document.getElementById('lr-otp-sent-msg');
-        if (msg) msg.innerHTML = 'OTP sent to <strong>+91\u00a0' + ph + '</strong><br><span style="font-size:.68rem;color:#3d6b5e;">Check your SMS and enter the 6-digit code below</span>';
-        document.getElementById('lr-step-otp').style.display = 'block';
-        clearOTPBoxes('lr-otp-box');
-        var boxes = document.querySelectorAll('.lr-otp-box');
-        if (boxes[0]) setTimeout(function(){ boxes[0].focus(); }, 100);
-        startResendTimer('lr-resend-timer', 'lr-resend-btn');
-      })
-      .catch(function() {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Send OTP →'; }
-        if (err) { err.textContent = 'Network error. Please try again.'; err.style.display = 'block'; }
-      });
-  };
-
-  /* ── resend OTP (phone) ── */
-  window.lrResendOTP = function() {
-    var ph = ((document.getElementById('lr-phone')||{}).value||'').replace(/\D/g,'');
-    var resendBtn = document.getElementById('lr-resend-btn');
-    var otpErr    = document.getElementById('lr-otp-err');
-    if (resendBtn) { resendBtn.disabled = true; resendBtn.textContent = 'Sending…'; }
-
-    apiCall('/api/send-otp', { type: 'phone', value: ph })
-      .then(function(data) {
-        if (resendBtn) { resendBtn.disabled = false; resendBtn.textContent = 'Resend OTP'; }
-        if (data.error) { if (otpErr) { otpErr.textContent = data.error; otpErr.style.display = 'block'; } return; }
-        clearOTPBoxes('lr-otp-box');
-        if (otpErr) otpErr.style.display = 'none';
-        resendBtn.style.display = 'none';
-        startResendTimer('lr-resend-timer', 'lr-resend-btn');
-      })
-      .catch(function() {
-        if (resendBtn) { resendBtn.disabled = false; resendBtn.textContent = 'Resend OTP'; }
-        if (otpErr) { otpErr.textContent = 'Network error. Please try again.'; otpErr.style.display = 'block'; }
-      });
-  };
-
-  /* ── back to phone input ── */
-  window.lrBackToInput = function() {
-    document.getElementById('lr-step-otp').style.display  = 'none';
-    document.getElementById('lr-step-phone').style.display = 'block';
-    clearInterval(_resendT);
-  };
-
-  /* ── verify OTP (phone) — calls real backend ── */
-  window.lrVerifyOTP = function() {
-    var entered = getOTPValue('lr-otp-box');
-    var err = document.getElementById('lr-otp-err');
-    var ph  = ((document.getElementById('lr-phone')||{}).value||'').replace(/\D/g,'');
-    if (entered.length < 6) { showErr(err, 'Please enter all 6 digits.'); return; }
-    if (err) err.style.display = 'none';
-
-    var btn = document.getElementById('lr-verify-btn');
-    if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; btn.textContent = 'Verifying…'; }
-
-    apiCall('/api/verify-otp', { type: 'phone', value: ph, otp: entered })
-      .then(function(data) {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Verify &amp; Sign In ✓'; }
-        if (data.error) { showErr(err, data.error); shakBoxes('lr-otp-box'); return; }
-        clearInterval(_resendT);
-        showSuccess(
-          'Signed in successfully! 🎉',
-          'Welcome to AI Champ. You\'re now logged in as +91\u00a0' + ph
-        );
-        updateNavToLoggedIn(data.user);
-      })
-      .catch(function() {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Verify &amp; Sign In ✓'; }
-        showErr(err, 'Network error. Please try again.');
-      });
-  };
-
-  /* ── email validation ── */
-  window.lrValidateEmail = function() {
-    var v = (document.getElementById('lr-email')||{}).value||'';
-    var err = document.getElementById('lr-email-err');
-    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    if (err) err.style.display = (v.length > 0 && !valid) ? 'block' : 'none';
-  };
-
-  /* ── send OTP (email) — calls real backend ── */
-  window.lrSendEmailOTP = function() {
-    var em  = ((document.getElementById('lr-email')||{}).value||'').trim();
-    var err = document.getElementById('lr-email-err');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { if (err) { err.textContent = 'Please enter a valid email address.'; err.style.display = 'block'; } return; }
-    if (err) err.style.display = 'none';
-
-    var btn = document.getElementById('lr-send-email-otp-btn');
-    if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; btn.textContent = 'Sending OTP…'; }
-
-    apiCall('/api/send-otp', { type: 'email', value: em })
-      .then(function(data) {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Send OTP →'; }
-        if (data.error) { if (err) { err.textContent = data.error; err.style.display = 'block'; } return; }
-        document.getElementById('lr-step-email').style.display = 'none';
-        var msg = document.getElementById('lr-email-otp-msg');
-        if (msg) msg.innerHTML = 'OTP sent to <strong>' + em + '</strong><br><span style="font-size:.68rem;color:#3d6b5e;">Check your inbox (and spam folder) for the 6-digit code</span>';
-        document.getElementById('lr-step-email-otp').style.display = 'block';
-        clearOTPBoxes('lr-eotp-box');
-        var boxes = document.querySelectorAll('.lr-eotp-box');
-        if (boxes[0]) setTimeout(function(){ boxes[0].focus(); }, 100);
-        startResendTimer('lr-eresend-timer', 'lr-eresend-btn');
-      })
-      .catch(function() {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Send OTP →'; }
-        if (err) { err.textContent = 'Network error. Please try again.'; err.style.display = 'block'; }
-      });
-  };
-
-  /* ── resend OTP (email) ── */
-  window.lrResendEmailOTP = function() {
-    var em = ((document.getElementById('lr-email')||{}).value||'').trim();
-    var resendBtn = document.getElementById('lr-eresend-btn');
-    var otpErr    = document.getElementById('lr-eotp-err');
-    if (resendBtn) { resendBtn.disabled = true; resendBtn.textContent = 'Sending…'; }
-
-    apiCall('/api/send-otp', { type: 'email', value: em })
-      .then(function(data) {
-        if (resendBtn) { resendBtn.disabled = false; resendBtn.textContent = 'Resend OTP'; }
-        if (data.error) { if (otpErr) { otpErr.textContent = data.error; otpErr.style.display = 'block'; } return; }
-        clearOTPBoxes('lr-eotp-box');
-        if (otpErr) otpErr.style.display = 'none';
-        resendBtn.style.display = 'none';
-        startResendTimer('lr-eresend-timer', 'lr-eresend-btn');
-      })
-      .catch(function() {
-        if (resendBtn) { resendBtn.disabled = false; resendBtn.textContent = 'Resend OTP'; }
-        if (otpErr) { otpErr.textContent = 'Network error. Please try again.'; otpErr.style.display = 'block'; }
-      });
-  };
-
-  /* ── back to email input ── */
-  window.lrBackToEmailInput = function() {
-    document.getElementById('lr-step-email-otp').style.display = 'none';
-    document.getElementById('lr-step-email').style.display = 'block';
-    clearInterval(_resendT);
-  };
-
-  /* ── verify OTP (email) — calls real backend ── */
-  window.lrVerifyEmailOTP = function() {
-    var entered = getOTPValue('lr-eotp-box');
-    var err = document.getElementById('lr-eotp-err');
-    var em  = ((document.getElementById('lr-email')||{}).value||'').trim();
-    if (entered.length < 6) { showErr(err, 'Please enter all 6 digits.'); return; }
-    if (err) err.style.display = 'none';
-
-    var btn = document.getElementById('lr-email-verify-btn');
-    if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; btn.textContent = 'Verifying…'; }
-
-    apiCall('/api/verify-otp', { type: 'email', value: em, otp: entered })
-      .then(function(data) {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Verify &amp; Sign In ✓'; }
-        if (data.error) { showErr(err, data.error); shakBoxes('lr-eotp-box'); return; }
-        clearInterval(_resendT);
-        showSuccess(
-          'Signed in successfully! 🎉',
-          'Welcome to AI Champ. You\'re now logged in as ' + em
-        );
-        updateNavToLoggedIn(data.user);
-      })
-      .catch(function() {
-        if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = 'Verify &amp; Sign In ✓'; }
-        showErr(err, 'Network error. Please try again.');
-      });
-  };
-
-  /* ── update nav button when logged in ── */
-  function updateNavToLoggedIn(user) {
-    var btn = document.getElementById('login-btn');
-    if (btn) {
-      btn.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" stroke-linecap="round" stroke-linejoin="round"/></svg> My Account';
-      btn.onclick = function() { openLoginModal(); };
-    }
-  }
-
-  /* ── check session on page load ── */
-  fetch('/api/session', { credentials: 'same-origin' })
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      if (data.loggedIn) updateNavToLoggedIn(data.user);
-    })
-    .catch(function(){});
-
-  /* ── OTP box helpers ── */
-  window.lrOtpInput = function(el, idx) {
-    el.value = el.value.replace(/\D/g,'').slice(0,1);
-    if (el.value) {
-      var next = document.querySelectorAll('.lr-otp-box')[idx+1];
-      if (next) next.focus();
-    }
-  };
-  window.lrOtpKey = function(e, el, idx) {
-    if (e.key === 'Backspace' && !el.value) {
-      var prev = document.querySelectorAll('.lr-otp-box')[idx-1];
-      if (prev) { prev.focus(); prev.value = ''; }
-    }
-  };
-  window.lrEOtpInput = function(el, idx) {
-    el.value = el.value.replace(/\D/g,'').slice(0,1);
-    if (el.value) {
-      var next = document.querySelectorAll('.lr-eotp-box')[idx+1];
-      if (next) next.focus();
-    }
-  };
-  window.lrEOtpKey = function(e, el, idx) {
-    if (e.key === 'Backspace' && !el.value) {
-      var prev = document.querySelectorAll('.lr-eotp-box')[idx-1];
-      if (prev) { prev.focus(); prev.value = ''; }
-    }
-  };
-
-  /* ── utilities ── */
-  function getOTPValue(cls) {
-    var val = '';
-    document.querySelectorAll('.' + cls).forEach(function(b){ val += b.value; });
-    return val;
-  }
-  function clearOTPBoxes(cls) {
-    document.querySelectorAll('.' + cls).forEach(function(b){ b.value=''; b.style.borderColor='rgba(11,150,110,.3)'; b.style.boxShadow='none'; });
-  }
-  function showErr(el, msg) {
-    if (!el) return;
-    el.textContent = msg; el.style.display = 'block';
-  }
-  function shakBoxes(cls) {
-    document.querySelectorAll('.' + cls).forEach(function(b){
-      b.style.borderColor = '#D20E07';
-      b.style.animation = 'none';
-      setTimeout(function(){
-        b.style.animation = 'lr-shake .4s ease';
-        setTimeout(function(){ b.style.animation=''; b.style.borderColor='rgba(11,150,110,.3)'; }, 450);
-      }, 10);
-    });
-  }
-  function startResendTimer(timerId, btnId) {
-    clearInterval(_resendT);
-    var secs = 30;
-    var timerEl = document.getElementById(timerId);
-    var btnEl   = document.getElementById(btnId);
-    if (btnEl)   btnEl.style.display = 'none';
-    if (timerEl) timerEl.textContent = 'Resend in ' + secs + 's';
-    _resendT = setInterval(function(){
-      secs--;
-      if (timerEl) timerEl.textContent = secs > 0 ? 'Resend in ' + secs + 's' : '';
-      if (secs <= 0) {
-        clearInterval(_resendT);
-        if (btnEl) btnEl.style.display = 'inline';
-      }
-    }, 1000);
-  }
-  function showSuccess(title, sub) {
-    ['lr-step-phone','lr-step-otp','lr-step-email','lr-step-email-otp','lr-tabs','lr-trust'].forEach(function(id){
-      var el = document.getElementById(id); if (el) el.style.display = 'none';
-    });
-    var s = document.getElementById('lr-step-success');
-    if (s) s.style.display = 'block';
-    var t = document.getElementById('lr-success-msg');   if (t) t.textContent = title;
-    var sb = document.getElementById('lr-success-sub'); if (sb) sb.textContent = sub;
-    var hd = document.getElementById('lr-title');    if (hd) hd.textContent = 'You\'re In! 🚀';
-    var sd = document.getElementById('lr-subtitle'); if (sd) sd.textContent = 'AI Champ account authenticated';
-    /* Update nav button */
-    var btn = document.getElementById('login-btn');
-    if (btn) {
-      btn.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" stroke-linecap="round" stroke-linejoin="round"/></svg> My Account';
-    }
-  }
-  function lrReset() {
-    clearInterval(_resendT);
-    ['lr-step-otp','lr-step-email','lr-step-email-otp','lr-step-success'].forEach(function(id){
-      var el = document.getElementById(id); if (el) el.style.display = 'none';
-    });
-    var tabs = document.getElementById('lr-tabs');   if (tabs) tabs.style.display = 'flex';
-    var trust = document.getElementById('lr-trust'); if (trust) trust.style.display = 'flex';
-    document.getElementById('lr-step-phone').style.display = 'block';
-    var hd = document.getElementById('lr-title');    if (hd) hd.textContent = 'Welcome Back 👋';
-    var sd = document.getElementById('lr-subtitle'); if (sd) sd.textContent = 'Sign in or create your AI Champ account';
-    var ph = document.getElementById('lr-phone'); if (ph) ph.value = '';
-    var em = document.getElementById('lr-email'); if (em) em.value = '';
-    clearOTPBoxes('lr-otp-box'); clearOTPBoxes('lr-eotp-box');
-    lrSwitchTab('phone');
-  }
-})();
+/* Accounts are not offered on this website. Any old "login" entry point now leads to the contact section. */
+window.openLoginModal = function(){ if (window.closeAllModals) closeAllModals(); setTimeout(function(){ navScrollTo('contact'); }, 250); };
 </script>
 
 <style>
@@ -5844,7 +5264,7 @@
       keys: ['enroll','register','join','sign up','apply','book','seat','admission','otp','login'],
       ans: '✅ <strong>How to get started:</strong><br><br>' +
            '1️⃣ <strong>Organisations &amp; institutions:</strong> email <a href="mailto:'+EMAIL+'" style="color:#D20E07;font-weight:700;">'+EMAIL+'</a> or call <strong>9007035417</strong> for a proposal.<br>' +
-           '2️⃣ <strong>Individuals:</strong> click <strong>Login / Register</strong> (top-right), verify with OTP and tell us your interest. Our team will call you back.<br><br>' +
+           '2️⃣ <strong>Individuals:</strong> call <strong>9007035417</strong> or email <strong>info@aichampindia.com</strong> with your interest. Our team will get back to you.<br><br>' +
            '📍 You can also visit our New Town office for a one-to-one session.'
     },
 
@@ -6260,8 +5680,8 @@ document.addEventListener('keydown', function(e) {
 
   <!-- CTA -->
   <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);">
-    <button onclick="mobileNavClose();openLoginModal()" style="width:100%;padding:.8rem 1rem;background:#D20E07;color:#fff;border:none;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;">
-      Login / Register
+    <button onclick="mobileNavClose();navScrollTo('contact')" style="width:100%;padding:.8rem 1rem;background:#D20E07;color:#fff;border:none;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;">
+      Contact Us
     </button>
   </div>
 </div>
