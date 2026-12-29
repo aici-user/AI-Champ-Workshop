@@ -9,3 +9,15 @@ CLAUDE.md
 # Secret credentials — NEVER commit
 .env
 node_modules/
+
+# Local development tools — keep on this computer, never publish on the website
+server.mjs
+serve.mjs
+screenshot.mjs
+package.json
+package-lock.json
+.env.example
+
+# Old pop-up notification sounds (no longer used on the website)
+popup-audio.mp3
+elevenlabaudio.mp3
