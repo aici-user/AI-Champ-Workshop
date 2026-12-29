@@ -21,3 +21,20 @@ package-lock.json
 # Old pop-up notification sounds (no longer used on the website)
 popup-audio.mp3
 elevenlabaudio.mp3
+
+# Not published on the website (private, old or unused files)
+/QR Code_Samarendu.jpeg
+/IIP 2026 July.jpeg
+/AI for Professionals.jpeg
+/AI for Professionals_IIP Proposals.jpeg
+/Why Promptly Pro.jpeg
+/Why think in an agentic way.jpeg
+/Robot image.jpg
+/Roadmap 2026.jpeg
+/AI Champ Summer Workshop.jpeg
+/WORKSHOP 1.jpeg
+/Thank you from AI Champ.png
+/Brand_Workshop/AI Champ brand guideline overview.png
+/Orchid Gallery/IMG-20260524-WA0045.jpg
+/Orchid Gallery/IMG20260517131148.heic
+/Orchid Gallery/IMG20260517132333.heic

@@ -3,8 +3,8 @@
  * Caches static assets for faster load; API calls always go to network.
  */
 
-const CACHE_NAME   = 'aichamp-v3';
-const STATIC_CACHE = 'aichamp-static-v3';
+const CACHE_NAME   = 'aichamp-v4';
+const STATIC_CACHE = 'aichamp-static-v4';
 
 // Live data hosts (AI Daily Updates) must never be served from cache
 const NETWORK_ONLY_HOSTS = ['api.rss2json.com', 'hn.algolia.com'];
